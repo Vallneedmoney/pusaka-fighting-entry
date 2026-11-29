@@ -7,6 +7,11 @@ import { TUNE } from './config.js';
 import { blankIntent } from './input.js';
 
 // Scripted P1: walk toward the opponent until in range, then press one move.
+// moveKey is a move-table key; it maps onto the intent's button names.
+const INTENT_KEY = {
+  light: 'light', medium: 'medium', heavy: 'heavy', upper: 'upper',
+  special1: 'special', special2: 'special2', super: 'super', throw: 'throw',
+};
 function approachAndHit(moveKey, range) {
   let pressed = false;
   return (m) => {
@@ -16,7 +21,7 @@ function approachAndHit(moveKey, range) {
       it[m.p2.x > m.p1.x ? 'right' : 'left'] = true;
     } else if (!pressed) {
       pressed = true;
-      it[moveKey] = true;
+      it[INTENT_KEY[moveKey]] = true;
     }
     return it;
   };
