@@ -267,11 +267,14 @@ export function drawHUD(ctx, m) {
   ctx.fillStyle = PALETTE.text;
   ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(String(Math.max(0, Math.ceil(m.timer / 60))), 640, 52);
-  // Semangat meters + labels.
+  // Semangat meters + labels (light text with a dark edge so they read on any sky).
   ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
-  ctx.fillStyle = PALETTE.muted;
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,12,8,0.85)';
+  ctx.strokeText('SEMANGAT', 40, 72);
+  ctx.fillStyle = PALETTE.text;
   ctx.fillText('SEMANGAT', 40, 72);
   ctx.textAlign = 'right';
+  ctx.strokeText('SEMANGAT', 1240, 72);
   ctx.fillText('SEMANGAT', 1240, 72);
   drawMeter(ctx, 40, 76, 300, p1.meter / TUNE.maxMeter, false);
   drawMeter(ctx, 940, 76, 300, p2.meter / TUNE.maxMeter, true);
@@ -279,8 +282,10 @@ export function drawHUD(ctx, m) {
   drawPips(ctx, 300, 96, p1.roundsWon);
   drawPips(ctx, 980, 96, p2.roundsWon);
   // Round label.
-  ctx.fillStyle = PALETTE.muted;
+  ctx.fillStyle = PALETTE.text;
   ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,12,8,0.85)';
+  ctx.strokeText(`ROUND ${m.round}`, 640, 96);
   ctx.fillText(`ROUND ${m.round}`, 640, 96);
 }
 
@@ -290,16 +295,17 @@ function drawSparks(ctx, m) {
     ctx.save();
     ctx.globalAlpha = life;
     ctx.translate(s.x, s.y);
-    ctx.strokeStyle = s.color; ctx.lineWidth = 3;
+    ctx.strokeStyle = s.color; ctx.lineWidth = 4;
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2 + s.seed;
-      const r = 10 + (1 - life) * 26;
+      const r = 14 + (1 - life) * 36;
       ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * 4, Math.sin(a) * 4);
+      ctx.moveTo(Math.cos(a) * 5, Math.sin(a) * 5);
       ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       ctx.stroke();
     }
-    circle(ctx, 0, 0, 5 + (1 - life) * 6, '#ffffff');
+    circle(ctx, 0, 0, 7 + (1 - life) * 8, '#ffffff');
+    circle(ctx, 0, 0, 4, '#fff2a8');
     ctx.restore();
   }
 }
@@ -459,9 +465,10 @@ export function drawSelect(ctx, m) {
       else line += ' ' + w;
     }
     ctx.fillText(line.trim(), x + cardW / 2, ly);
-    statBar(ctx, x + 24, y + 420, cardW - 48, fd.stats.power, 'Power');
-    statBar(ctx, x + 24, y + 440, cardW - 48, fd.stats.speed, 'Speed');
-    statBar(ctx, x + 24, y + 460, cardW - 48, fd.stats.reach, 'Reach');
+    statBar(ctx, x + 24, y + 404, cardW - 48, fd.stats.power, 'Power');
+    statBar(ctx, x + 24, y + 424, cardW - 48, fd.stats.speed, 'Speed');
+    statBar(ctx, x + 24, y + 444, cardW - 48, fd.stats.reach, 'Reach');
+    statBar(ctx, x + 24, y + 464, cardW - 48, fd.stats.defense, 'Defense');
     // Player cursors.
     ctx.font = 'bold 18px sans-serif';
     if (p1Here) { ctx.fillStyle = '#ff4d4d'; ctx.fillText(m.sel.p1Locked ? 'P1 ✓' : 'P1', x + 40, y + 30); }
