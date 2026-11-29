@@ -146,7 +146,7 @@ function resolveAttack(att, def, mv, m, fx) {
     def.stunFrames = mv.blockstun;
     def.vx = TUNE.blockPushback * att.facing;
     gainMeter(att, TUNE.meterOnBlock); gainMeter(def, TUNE.meterOnBlock);
-    fx.spark(def.x - def.facing * 30, FIELD.GROUND - 130, '#7fb7ff', 8);
+    fx.spark(def.x + def.facing * 30, FIELD.GROUND - 130, '#7fb7ff', 8);
     fx.sfx('block', 2);
     return;
   }
@@ -164,7 +164,7 @@ function applyHit(att, def, mv, m, fx, counter) {
   def.flash = 4;
   m.hitstop = mv.hitstop + (counter ? TUNE.counterHitstop : 0);
   gainMeter(att, TUNE.meterOnHit); gainMeter(def, TUNE.meterOnHurt);
-  fx.spark(def.x - def.facing * 20, FIELD.GROUND - 140, '#fff2a8', 12);
+  fx.spark(def.x + def.facing * 20, FIELD.GROUND - 140, '#fff2a8', 12);
   fx.sfx('hit', mv.hitstop >= 7 ? 3 : mv.hitstop >= 5 ? 2 : 1);
   if (counter) fx.popup('COUNTER', def.x, FIELD.GROUND - 280, '#ffd23f');
   if (mv.damage >= 120) fx.shake(3);

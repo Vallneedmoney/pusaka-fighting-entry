@@ -298,14 +298,14 @@ function drawSparks(ctx, m) {
     ctx.strokeStyle = s.color; ctx.lineWidth = 4;
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2 + s.seed;
-      const r = 14 + (1 - life) * 36;
+      const r = 34 + (1 - life) * 14; // big at the hit frame, then it blooms
       ctx.beginPath();
       ctx.moveTo(Math.cos(a) * 5, Math.sin(a) * 5);
       ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       ctx.stroke();
     }
-    circle(ctx, 0, 0, 7 + (1 - life) * 8, '#ffffff');
-    circle(ctx, 0, 0, 4, '#fff2a8');
+    circle(ctx, 0, 0, 8 + (1 - life) * 6, '#ffffff');
+    circle(ctx, 0, 0, 5, '#fff2a8');
     ctx.restore();
   }
 }
